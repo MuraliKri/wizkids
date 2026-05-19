@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wizkids Gurukul — Educating India's Nation-Builders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:        #fdfcff;
+  --bg2:       #f8f7fc;
+  --bg3:       #f2f0f9;
+  --card:      #f2f0f9;
+  --border:    #e2dff0;
+  --border2:   #d0cce0;
+  --text:      #1a1625;
+  --text2:     #2d2640;
+  --body:      #4a4358;
+  --dim:       #7a7089;
+  --purple:    #5b21b6;
+  --purple2:   #6d28d9;
+  --purple3:   #7c3aed;
+  --vivid:     #8b5cf6;
+  --vivid2:    #a78bfa;
+  --vivid-lt:  #ede9fe;
+  --vivid-lt2: #ddd6fe;
+  --orange:    #f59e0b;
+  --orange-lt: #fef3c7;
+  --red:       #dc2626;
+  --red-lt:    #fee2e2;
+  --sans:      'Inter', system-ui, sans-serif;
+  --tight:     'Inter Tight', 'Inter', system-ui, sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);overflow-x:hidden;font-size:15px;line-height:1.6}
+
+.statusbar{
+  position:fixed;top:0;left:0;right:0;z-index:300;
+  height:36px;background:var(--purple);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;
+}
+.sb-logo{font-family:var(--tight);font-size:13px;font-weight:800;color:#fff;letter-spacing:.06em}
+.sb-logo span{color:var(--vivid2)}
+.sb-left{display:flex;align-items:center;gap:1.5rem}
+.sb-crumb{font-size:11px;color:rgba(255,255,255,.5);letter-spacing:.04em}
+.sb-crumb b{color:rgba(255,255,255,.8)}
+.sb-right{display:flex;align-items:center;gap:1.5rem}
+.sb-pill{font-size:10px;font-weight:600;padding:.2rem .6rem;border-radius:20px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.8);letter-spacing:.04em}
+.sb-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--vivid2);margin-right:.35rem;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+nav{
+  position:fixed;top:36px;left:0;right:0;z-index:299;
+  height:52px;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;
+}
+.nav-links{display:flex;gap:0;list-style:none}
+.nav-links a{font-size:13px;font-weight:500;color:var(--body);text-decoration:none;padding:.4rem .875rem;transition:color .15s;letter-spacing:.01em}
+.nav-links a:hover{color:var(--purple)}
+.nav-cta{
+  font-size:13px;font-weight:600;
+  padding:.45rem 1.1rem;border-radius:6px;
+  background:var(--purple);color:#fff;
+  text-decoration:none;transition:background .15s;
+}
+.nav-cta:hover{background:var(--purple2)}
+
+.marquee-wrap{
+  margin-top:88px;height:34px;
+  background:var(--vivid-lt);border-bottom:1px solid var(--vivid-lt2);
+  overflow:hidden;display:flex;align-items:center;
+}
+.marquee{
+  display:flex;gap:3rem;white-space:nowrap;
+  animation:scrolll 50s linear infinite;
+  font-family:monospace;font-size:11px;color:var(--purple3);
+}
+.marquee b{color:var(--purple);font-weight:700}
+@keyframes scrolll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+section{padding:6rem 2rem;position:relative}
+.s-white{background:var(--bg)}
+.s-tint{background:var(--bg2)}
+.s-purple{background:var(--purple);color:#fff}
+.s-dark{background:var(--text);color:#fff}
+.container{max-width:1080px;margin:0 auto;width:100%}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:11px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--vivid);
+  margin-bottom:1.25rem;
+}
+.eyebrow::before{content:'';display:inline-block;width:18px;height:2px;background:var(--vivid);border-radius:1px}
+.s-purple .eyebrow,.s-dark .eyebrow{color:var(--vivid2)}
+.s-purple .eyebrow::before,.s-dark .eyebrow::before{background:var(--vivid2)}
+
+.display{
+  font-family:var(--tight);
+  font-size:clamp(2.6rem,5vw,4.6rem);
+  font-weight:800;line-height:.97;
+  letter-spacing:-.03em;
+  color:var(--text);
+  margin-bottom:1.5rem;
+}
+.display em{font-style:normal;color:var(--purple)}
+.display .hi{color:var(--vivid)}
+.s-purple .display,.s-dark .display{color:#fff}
+.s-purple .display em,.s-dark .display em{color:var(--vivid2)}
+
+.subhead{font-size:1.05rem;color:var(--body);max-width:56ch;line-height:1.75;margin-bottom:2rem}
+.s-purple .subhead,.s-dark .subhead{color:rgba(255,255,255,.65)}
+
+hr{border:none;border-top:1px solid var(--border);margin:2.5rem 0}
+.s-purple hr,.s-dark hr{border-color:rgba(255,255,255,.12)}
+
+.stat-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1.5px solid var(--border);border-radius:12px;overflow:hidden;
+  margin:2rem 0;
+}
+.stat-cell{padding:1.75rem 1.5rem;border-right:1.5px solid var(--border);background:var(--bg)}
+.stat-cell:last-child{border-right:none}
+.s-tint .stat-cell{background:var(--bg3)}
+.sv{font-family:var(--tight);font-size:2.6rem;font-weight:800;color:var(--purple);line-height:1;margin-bottom:.4rem;letter-spacing:-.02em}
+.sl{font-size:.875rem;font-weight:600;color:var(--text2);margin-bottom:.2rem}
+.ss{font-size:.72rem;color:var(--dim)}
+
+.card-grid{display:grid;gap:1.5px;background:var(--border);border:1.5px solid var(--border);border-radius:12px;overflow:hidden;margin-top:1.5rem}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--bg);padding:1.75rem;transition:background .2s}
+.card:hover{background:var(--bg2)}
+.s-tint .card{background:var(--bg2)}
+.s-tint .card:hover{background:var(--bg3)}
+.c-tag{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--vivid);margin-bottom:.75rem;display:flex;align-items:center;justify-content:space-between}
+.c-ttl{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:.6rem;line-height:1.3}
+.c-body{font-size:.825rem;color:var(--body);line-height:1.65}
+.c-foot{margin-top:1rem;padding-top:.875rem;border-top:1px solid var(--border);font-size:.72rem;color:var(--dim)}
+.c-foot b{color:var(--purple);font-weight:600}
+
+.badge{font-size:9px;font-weight:700;padding:.2rem .5rem;border-radius:4px;letter-spacing:.05em;text-transform:uppercase}
+.b-purple{background:var(--vivid-lt);color:var(--purple2)}
+.b-orange{background:var(--orange-lt);color:#92400e}
+.b-red{background:var(--red-lt);color:var(--red)}
+
+.expand-wrap{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin-top:1.25rem}
+.expand-header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;cursor:pointer;background:var(--bg2);transition:background .15s;user-select:none}
+.expand-header:hover{background:var(--bg3)}
+.s-tint .expand-header{background:var(--bg3)}
+.expand-left{display:flex;align-items:center;gap:.875rem}
+.expand-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--vivid);background:var(--vivid-lt);padding:.2rem .6rem;border-radius:4px}
+.expand-title{font-size:.9rem;font-weight:600;color:var(--text)}
+.expand-hint{font-size:.75rem;color:var(--dim)}
+.expand-icon{width:24px;height:24px;border-radius:50%;background:var(--vivid-lt);color:var(--purple);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;transition:transform .25s;flex-shrink:0}
+.expand-icon.open{transform:rotate(45deg)}
+.expand-body{display:none;padding:1.5rem 1.25rem;background:var(--bg);border-top:1.5px solid var(--border)}
+.expand-body.open{display:block}
+.expand-body p{font-size:.875rem;color:var(--body);line-height:1.8;margin-bottom:1rem}
+.expand-body p:last-child{margin-bottom:0}
+.expand-body p strong{color:var(--text);font-weight:600}
+.expand-body ul{list-style:none;display:flex;flex-direction:column;gap:.5rem;margin:.875rem 0}
+.expand-body ul li{font-size:.875rem;color:var(--body);padding-left:1.25rem;position:relative;line-height:1.6}
+.expand-body ul li::before{content:'→';position:absolute;left:0;color:var(--vivid);font-size:.75rem;font-weight:700}
+.expand-body ul li strong{color:var(--text);font-weight:600}
+
+.insight{margin-top:2rem;padding:1.25rem 1.5rem;background:var(--vivid-lt);border-left:4px solid var(--purple);border-radius:0 8px 8px 0;font-size:.9rem;color:var(--text2);line-height:1.75}
+.insight strong{color:var(--purple);font-weight:700}
+
+.horizon-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5px;background:var(--border);border:1.5px solid var(--border);border-radius:12px;overflow:hidden;margin-top:1.5rem}
+.h-card{background:var(--bg);padding:2rem;display:flex;flex-direction:column;gap:1rem}
+.h-card.active{background:var(--purple);color:#fff}
+.h-n{font-family:var(--tight);font-size:2.8rem;font-weight:800;color:var(--purple);line-height:1;letter-spacing:-.02em}
+.h-card.active .h-n{color:var(--vivid2)}
+.h-period{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin-top:.25rem}
+.h-card.active .h-period{color:rgba(255,255,255,.5)}
+.h-title{font-size:1rem;font-weight:700;color:var(--text)}
+.h-card.active .h-title{color:#fff}
+.h-list{list-style:none;display:flex;flex-direction:column;gap:.35rem}
+.h-list li{font-size:.8rem;color:var(--body);padding-left:1rem;position:relative;line-height:1.5}
+.h-list li::before{content:'→';position:absolute;left:0;color:var(--vivid);font-size:.7rem;font-weight:700}
+.h-card.active .h-list li{color:rgba(255,255,255,.7)}
+.h-card.active .h-list li::before{color:var(--vivid2)}
+.h-metric{margin-top:auto;font-size:.75rem;font-weight:700;padding:.6rem 1rem;background:var(--vivid-lt);color:var(--purple);border-radius:6px;text-align:center}
+.h-card.active .h-metric{background:rgba(255,255,255,.12);color:#fff}
+
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;background:var(--border);border:1.5px solid var(--border);border-radius:12px;overflow:hidden;margin-top:1.5rem}
+.team-card{background:var(--bg);padding:2rem;display:flex;flex-direction:column;gap:.75rem}
+.t-avatar{width:48px;height:48px;border-radius:10px;background:var(--vivid-lt);border:1.5px solid var(--vivid-lt2);display:flex;align-items:center;justify-content:center;font-family:var(--tight);font-size:1rem;font-weight:800;color:var(--purple)}
+.t-name{font-size:1.15rem;font-weight:700;color:var(--text)}
+.t-role{font-size:.8rem;font-weight:600;color:var(--vivid);letter-spacing:.02em}
+.t-list{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.t-list li{font-size:.825rem;color:var(--body);padding-left:1rem;position:relative;line-height:1.5}
+.t-list li::before{content:'·';position:absolute;left:0;color:var(--vivid);font-weight:700}
+
+.raising-box{background:var(--purple);color:#fff;border-radius:16px;padding:3.5rem;text-align:center;margin-bottom:2.5rem}
+.r-amt{font-family:var(--tight);font-size:5rem;font-weight:800;color:var(--vivid2);line-height:1;margin-bottom:.75rem;letter-spacing:-.04em}
+.r-lbl{font-size:1.1rem;font-weight:600;color:#fff;margin-bottom:.5rem}
+.r-sub{font-size:.8rem;color:rgba(255,255,255,.5);font-family:monospace}
+
+.fund-rows{display:flex;flex-direction:column;gap:.625rem;margin-top:1.5rem}
+.fund-row{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:var(--bg2);border:1.5px solid var(--border);border-radius:8px}
+.f-pct{font-family:var(--tight);font-size:1.4rem;font-weight:800;color:var(--purple);min-width:2.75rem;text-align:right}
+.f-bar-wrap{flex:1;height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.f-bar{height:100%;background:var(--vivid);border-radius:2px}
+.f-label{font-size:.875rem;font-weight:600;color:var(--text);min-width:180px}
+.f-detail{font-size:.72rem;color:var(--dim)}
+
+.milestones{display:flex;flex-direction:column;gap:0;border:1.5px solid var(--border);border-radius:12px;overflow:hidden;margin-top:1.5rem}
+.ms-row{display:flex;gap:1.5rem;align-items:center;padding:.875rem 1.25rem;background:var(--bg);border-bottom:1px solid var(--border);transition:background .15s}
+.ms-row:last-child{border-bottom:none;background:var(--vivid-lt)}
+.ms-row:hover{background:var(--bg2)}
+.ms-mo{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--vivid);min-width:76px}
+.ms-goal{font-size:.875rem;color:var(--body)}
+.ms-row:last-child .ms-mo{color:var(--purple)}
+.ms-row:last-child .ms-goal{color:var(--purple);font-weight:600}
+
+.cta-bar{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 2rem;background:var(--purple);border-radius:12px;margin-top:2rem;flex-wrap:wrap;gap:1rem}
+.cta-text{font-size:1rem;font-weight:700;color:#fff}
+.cta-sub{font-size:.78rem;color:rgba(255,255,255,.55);margin-top:.2rem}
+.cta-btn{font-size:.875rem;font-weight:700;padding:.6rem 1.5rem;border-radius:6px;background:var(--vivid);color:var(--purple);text-decoration:none;transition:background .15s;white-space:nowrap}
+.cta-btn:hover{background:var(--vivid2);color:#fff}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s cubic-bezier(.32,.72,0,1),transform .55s cubic-bezier(.32,.72,0,1)}
+.reveal.vis{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+footer{background:var(--text);color:rgba(255,255,255,.5);padding:3rem 2rem 1.5rem}
+.footer-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2.5rem;align-items:start;padding-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.f-head{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.4);margin-bottom:.875rem}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.f-links a{font-size:.8rem;color:rgba(255,255,255,.45);text-decoration:none;transition:color .15s}
+.f-links a:hover{color:#fff}
+.footer-bot{max-width:1080px;margin:1.5rem auto 0;display:flex;align-items:center;justify-content:space-between;font-size:.75rem}
+.footer-bot a{color:var(--vivid2);text-decoration:none}
+
+@media(max-width:768px){
+  .stat-strip,.horizon-grid,.team-grid,.g3{grid-template-columns:1fr}
+  .g2{grid-template-columns:1fr}
+  nav .nav-links{display:none}
+  .footer-inner{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="statusbar">
+  <div class="sb-left">
+    <div class="sb-logo">WIZKIDS <span>GURUKUL</span></div>
+    <div class="sb-crumb">tumkur, karnataka · <b>bridge round 2025</b> · gurukul 2.0</div>
+  </div>
+  <div class="sb-right">
+    <div class="sb-pill"><span class="sb-dot"></span>NIOS Affiliated · AI-Native</div>
+    <div class="sb-pill">1 Gurukul Live</div>
+    <div class="sb-pill">v1.0-bridge</div>
+  </div>
+</div>
+
+<nav>
+  <ul class="nav-links">
+    <li><a href="#hero">Overview</a></li>
+    <li><a href="#warning">The Warning</a></li>
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#solution">Gurukul 2.0</a></li>
+    <li><a href="#pedagogy">Pedagogy</a></li>
+    <li><a href="#vision">Vision</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#raise">Raise</a></li>
+  </ul>
+  <a href="#raise" class="nav-cta">View Deck</a>
+</nav>
+
+<div class="marquee-wrap">
+  <div class="marquee">
+    <b>purna_chetana</b>(age_14) · full_intelligence_development &nbsp;·&nbsp;
+    vyakti_vikas(age_16) · full_personality_development &nbsp;·&nbsp;
+    <b>steams</b>(science, technology, entrepreneurship, arts, maths, self) &nbsp;·&nbsp;
+    para_vidya + apara_vidya &nbsp;·&nbsp;
+    <b>5cs</b>(critical_thinking, creativity, communication, collaboration, character) &nbsp;·&nbsp;
+    nine_intelligences · not_just_iq &nbsp;·&nbsp;
+    <b>nios</b>(5_subjects) vs traditional(42_textbooks) &nbsp;·&nbsp;
+    portfolio > marksheet &nbsp;·&nbsp;
+    <b>ghar_ghar_gurukul</b> · 100000_learners_by_2035 &nbsp;·&nbsp;
+    <b>purna_chetana</b>(age_14) · full_intelligence_development &nbsp;·&nbsp;
+    vyakti_vikas(age_16) · full_personality_development &nbsp;·&nbsp;
+  </div>
+</div>
+
+<section id="hero" class="s-white" style="min-height:100vh;display:flex;align-items:center;padding-top:2rem">
+<div class="container">
+  <div class="eyebrow reveal">Bridge Round · 2025 · Tumkur, Karnataka</div>
+  <h1 class="display reveal d1">India's Education OS<br>for <em>Nation-Builders.</em></h1>
+  <p class="subhead reveal d2">Gurukul 2.0 — not nostalgia, strategy. AI-powered personalized learning. NIOS flexibility. Portfolio over marksheet. STEAMS + Para Vidya. 100,000+ learners by 2035. Answering Uday Kotak's warning: India must become a nation of builders, not traders.</p>
+  <div class="stat-strip reveal d3">
+    <div class="stat-cell"><div class="sv">Gurukul 2.0</div><div class="sl">Not nostalgia — strategy</div><div class="ss">Vivekananda's vision, AI-era implementation</div></div>
+    <div class="stat-cell"><div class="sv">1 Live</div><div class="sl">Operational Gurukul</div><div class="ss">Raja Rajeswari Nagar, Tumkur</div></div>
+    <div class="stat-cell"><div class="sv">100K+</div><div class="sl">Learners by 2035</div><div class="ss">Ghar Ghar Gurukul vision</div></div>
+    <div class="stat-cell"><div class="sv">FOFO</div><div class="sl">Franchise model</div><div class="ss">Scalable, woman-entrepreneur led</div></div>
+  </div>
+  <div class="cta-bar reveal d4">
+    <div>
+      <div class="cta-text">Raising ₹2 Crore Bridge Round</div>
+      <div class="cta-sub">4 Franchises · 100 Students · Path to Series A</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="warning" class="s-purple">
+<div class="container">
+  <div class="eyebrow reveal">01 · The Warning</div>
+  <h2 class="display reveal d1">India faces a<br><em>civilizational choice.</em></h2>
+  <p class="subhead reveal d2">"India may become a nation of traders instead of builders." — Uday Kotak's warning is not about stock markets. It is about education. The danger is not that young Indians are trading. The danger is that too many are not being educated to build.</p>
+  <hr class="reveal">
+  <div class="card-grid g2 reveal d2">
+    <div class="card">
+      <div class="c-tag"><span>The Real Danger</span><span class="badge b-red">URGENT</span></div>
+      <div class="c-ttl">An education system that produces speculators, not builders</div>
+      <div class="c-body">A society does not become speculative by accident. It begins in classrooms where memorization is mistaken for intelligence. Where students are taught to seek packages before they are taught to solve problems. Where compliance is rewarded more than curiosity.</div>
+      <div class="c-foot">Source: <b>Dilip Nandkeolyar, "Educating Nation Builders"</b></div>
+    </div>
+    <div class="card">
+      <div class="c-tag"><span>What India Needs</span><span class="badge b-purple">CAPABILITY</span></div>
+      <div class="c-ttl">Builders — not traders. Creators — not speculators.</div>
+      <div class="c-body">A developed nation is built through factories, competitive MSMEs, productive farms, original universities, skilled workers, ethical managers, patient entrepreneurs, serious researchers. Markets can support this. Markets cannot substitute this.</div>
+      <div class="c-foot">The question: <b>What education system builds this?</b></div>
+    </div>
+  </div>
+  <div class="insight reveal d3" style="background:rgba(255,255,255,.08);border-left-color:var(--vivid2);color:rgba(255,255,255,.8)">
+    <strong style="color:var(--vivid2)">Gurukul 2.0 is not merely an educational idea. It is a national necessity.</strong> It is India's opportunity to move from marks to mastery, from degree to capability, from placement to purpose, from speculation to creation, from trading to building. India must become a nation of builders. And that journey must begin in the classroom. Not tomorrow. Now.
+  </div>
+</div>
+</section>
+
+<section id="problem" class="s-tint">
+<div class="container">
+  <div class="eyebrow reveal">02 · The Problem</div>
+  <h2 class="display reveal d1">20th-century schooling<br>for a <em>21st-century world.</em></h2>
+  <p class="subhead reveal d2">The burden of schooling. 8+3+2 hours. 42 textbooks vs 5. One-size-fits-all. Education for clerks in the British Empire — still running 77 years after independence.</p>
+  <hr class="reveal">
+  <div class="card-grid g3 reveal d2">
+    <div class="card">
+      <div class="c-tag"><span>The 8+3+2 Burden</span><span class="badge b-red">CRITICAL</span></div>
+      <div class="c-ttl">8 hours school + 3 hours tuition + 2 hours homework</div>
+      <div class="c-body">Daily struggle with heavy academic load. No time for SELF development. No time for creativity. No time to explore passions. Children exhausted, stressed, labeled as winners or losers based on marks alone.</div>
+      <div class="c-foot">Result: <b>Stressed children, stressed parents</b></div>
+    </div>
+    <div class="card">
+      <div class="c-tag"><span>Marks Over Mastery</span><span class="badge b-red">CRITICAL</span></div>
+      <div class="c-ttl">Memorization mistaken for intelligence</div>
+      <div class="c-body">Focus is on marks, not meaning. Study for examination, not understanding. Jack of all trades, master of none. One system of exam for testing all children — as if a fish and an elephant should both be judged by their ability to climb a tree.</div>
+      <div class="c-foot">Howard Gardner: <b>9 intelligences, not just IQ</b></div>
+    </div>
+    <div class="card">
+      <div class="c-tag"><span>Colonial Legacy</span><span class="badge b-orange">WARNING</span></div>
+      <div class="c-ttl">"Education designed for clerks in British Empire"</div>
+      <div class="c-body">Lord Macaulay, 1835: "A class of persons Indian in blood and colour, but English in tastes, in opinions, in morals and in intellect." Job seekers, not job creators. Degree-chasers, not problem-solvers.</div>
+      <div class="c-foot">77 years later: <b>Still the same system</b></div>
+    </div>
+  </div>
+  <div class="expand-wrap reveal d3">
+    <div class="expand-header" onclick="toggle(this)">
+      <div class="expand-left">
+        <span class="expand-tag">Evidence</span>
+        <span class="expand-title">What the research shows — why traditional schooling fails to build capability</span>
+      </div>
+      <div class="expand-icon">+</div>
+    </div>
+    <div class="expand-body">
+      <p><strong>Howard Gardner's Multiple Intelligences:</strong> Every child has 9 different types of intelligence — visual-spatial, verbal-linguistic, musical-rhythmic, logical-mathematical, interpersonal, intrapersonal, naturalistic, bodily-kinesthetic, and existential. Traditional schools develop only 2 (linguistic and logical-mathematical). The other 7 are ignored. Children strong in those 7 are labeled as "weak students."</p>
+      <p><strong>Lev Vygotsky's Zone of Proximal Development:</strong> If teachers continuously teach students according to intelligences they are weak in, students will feel stupid. If content is too difficult or too easy, the brain releases wrong chemicals for learning. Result: frustration, withdrawal, or inappropriate behavior.</p>
+      <p><strong>Jerome Bruner's Constructivist Approach:</strong> Children construct new knowledge by exploring. Teachers should be facilitators, not authority figures. Discovery learning promotes creativity and motivation. Active learning contributes to retention. Traditional schools do the opposite — passive listening, rote memorization, no exploration.</p>
+      <p><strong>The marksheet is the most overrespected and underinformative document in Indian education.</strong> It tells us what a student scored in an artificial examination setting. It does not tell us whether the student can think, build, collaborate, communicate, analyze, lead, fail, reflect, or solve real problems.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="solution" class="s-white">
+<div class="container">
+  <div class="eyebrow reveal">03 · Gurukul 2.0</div>
+  <h2 class="display reveal d1">Not your grandfather's<br><em>Gurukul.</em></h2>
+  <p class="subhead reveal d2">A modern education operating system rooted in Indian wisdom and aligned with the demands of AI, Industry 5.0, entrepreneurship, and human development. Education for wisdom (Wizdom) — not just information.</p>
+  <hr class="reveal">
+  <div class="card-grid g3 reveal d2">
+    <div class="card" style="border-top:3px solid var(--vivid)">
+      <div class="c-tag">STEAMS Education</div>
+      <div class="c-ttl">Science, Technology, Entrepreneurship, Arts, Maths, SELF</div>
+      <div class="c-body"><strong>SELF Unfoldment (Vyakti Vikas)</strong> is the differentiator. Not STEM. Not STEAM. <strong>STEAMS.</strong> Para Vidya (spiritual knowledge) + Apara Vidya (worldly knowledge). Both are essential.</div>
+      <div class="c-foot">Vivekananda: <b>"Education by which character is formed"</b></div>
+    </div>
+    <div class="card" style="border-top:3px solid var(--vivid)">
+      <div class="c-tag">5Cs for 21st Century</div>
+      <div class="c-ttl">Critical Thinking · Creativity · Communication · Collaboration · Character</div>
+      <div class="c-body">Plus <strong>Culture</strong> — Bharatiya Samskriti integrated at every level. Not as an add-on. As the foundation. Yoga, meditation, Bhagavad Gita, Upanishads, Veda mantras during school prayer time.</div>
+      <div class="c-foot">Focus: <b>Critical thinking, not rote learning</b></div>
+    </div>
+    <div class="card" style="border-top:3px solid var(--purple)">
+      <div class="c-tag">9 Intelligences</div>
+      <div class="c-ttl">All children are gifted — in different ways</div>
+      <div class="c-body">Linguistic · Logical-Mathematical · Spatial · Bodily-Kinesthetic · Musical · Interpersonal · Intrapersonal · Naturalistic · Existential. We develop all 9. Not just 2.</div>
+      <div class="c-foot">Gardner: <b>Each child is unique like a flower</b></div>
+    </div>
+  </div>
+  <div class="insight reveal d3">
+    <strong>The shift that changes everything:</strong> Education must move from information transfer to capability creation. The old system asks: What did the student remember? Gurukul 2.0 asks: What can the student understand, apply, create, and become? What evidence of work has the student produced?
+  </div>
+</div>
+</section>
+
+<section id="pedagogy" class="s-tint">
+<div class="container">
+  <div class="eyebrow reveal">04 · The Pedagogy</div>
+  <h2 class="display reveal d1">Portfolio over marksheet.<br><em>Mastery over marks.</em></h2>
+  <p class="subhead reveal d2">Every learner graduates with a portfolio of evidence. Project-based experiential learning. AI-powered personalization. 1:10 human mentor ratio + 1:1 AI MetaHuman tutor. FUNDU (Fun to Do) activities that teach fundamentals.</p>
+  <hr class="reveal">
+  <div class="card-grid g2 reveal d2">
+    <div class="card">
+      <div class="c-tag"><span>Portfolio-Based Assessment</span><span class="badge b-purple">CORE</span></div>
+      <div class="c-ttl">Evidence of real work — not just exam scores</div>
+      <div class="c-body">Every student graduates with: Market study · Live consulting project · Small enterprise diagnostic · Financial model · Digital campaign · Negotiation reflection · Social impact project · Leadership failure analysis · Internship outcome report · Capstone intervention. <strong>This is how builders are made.</strong></div>
+      <div class="c-foot">Not by: <b>Passive lectures, copied assignments, 3-hour exams</b></div>
+    </div>
+    <div class="card">
+      <div class="c-tag"><span>NIOS Advantage</span><span class="badge b-purple">CORE</span></div>
+      <div class="c-ttl">5 subjects vs 42 textbooks — flexibility + time for SELF development</div>
+      <div class="c-body">NIOS (National Institute of Open Schooling) — largest open schooling system in the world, recognized as equivalent to CBSE/ICSE by Govt of India. Light academic load. Self-paced study. Valid for IIT, NEET, colleges. <strong>Fast-track: 10th at age 14, 12th at age 16.</strong></div>
+      <div class="c-foot">Free time for: <b>Music, dance, sports, entrepreneurship, IIT/NEET coaching</b></div>
+    </div>
+    <div class="card">
+      <div class="c-tag"><span>AI + Human Mentors</span><span class="badge b-purple">CORE</span></div>
+      <div class="c-ttl">1:70 (old school) → 1:10 human + 1:1 AI MetaHuman</div>
+      <div class="c-body">Edu-Transform Platform with AI Agent Framework. Personalized learning paths. Gamification. Analytics. AI tutors adapt to each child's pace and style. Human mentors guide, provoke thought, supervise projects, conduct debates, connect concepts with reality. <strong>Teachers become Adhyapak → Upadhyaya → Acharya → Pandit → Drishta → Guru.</strong></div>
+      <div class="c-foot">Not: <b>Syllabus deliverers, attendance managers, exam clerks</b></div>
+    </div>
+    <div class="card">
+      <div class="c-tag"><span>Experiential Learning</span><span class="badge b-purple">CORE</span></div>
+      <div class="c-ttl">FUNDU — Learn fundamentals through Fun to Do activities</div>
+      <div class="c-body">Project-based. Activity-based. Hands-on. Education is entertainment. Learn by doing, not by memorizing. The child experiences the joy of making something real. Sees a customer use something they created. Sees a small business improve because of their work.</div>
+      <div class="c-foot">Psychology: <b>Builds confidence, not compliance</b></div>
+    </div>
+  </div>
+  <div class="expand-wrap reveal d3">
+    <div class="expand-header" onclick="toggle(this)">
+      <div class="expand-left">
+        <span class="expand-tag">Deep Dive</span>
+        <span class="expand-title">The Two-Milestone Journey — Purna Chetana to Vyakti Vikasa</span>
+      </div>
+      <div class="expand-icon">+</div>
+    </div>
+    <div class="expand-body">
+      <p><strong>Milestone 1 (Age 10–14): Purna Chetana — Full Intelligence Development</strong></p>
+      <ul>
+        <li>10th Standard Board Exam (NIOS)</li>
+        <li>Focus: All 9 intelligences developed</li>
+        <li>Outcome: Child understands their strengths, interests, and passions</li>
+        <li>Light academic load (5 subjects) leaves time for exploration</li>
+      </ul>
+      <p><strong>Milestone 2 (Age 14–16): Vyakti Vikasa — Full Personality Development</strong></p>
+      <ul>
+        <li>12th Standard Board Exam (NIOS)</li>
+        <li>Competitive exam preparation (IIT-JEE, NEET, etc.) if desired</li>
+        <li>Focus: Leadership, entrepreneurship, self-awareness</li>
+        <li>Outcome: Ready for life, not just college</li>
+      </ul>
+      <p><strong>Fast-track option:</strong> Smarter children can complete 10th at age 14 and 12th at age 16 — giving them a 2-year head start on peers in traditional schools who finish 12th at age 18.</p>
+    </div>
+  </div>
+</section>
+
+<section id="vision" class="s-purple">
+<div class="container">
+  <div class="eyebrow reveal">05 · The Vision</div>
+  <h2 class="display reveal d1">Ghar Ghar Gurukul.<br><em>100,000 learners by 2035.</em></h2>
+  <p class="subhead reveal d2">Three tiers: Purna Chetana (Temple of Wisdom in Kashi) → Wizkids Gurukuls (FOFO franchisees across India) → Cultural Hubs (15 iLead circles creating community). This is not a school chain. This is a movement.</p>
+  <hr class="reveal">
+  <div class="horizon-grid reveal d2">
+    <div class="h-card">
+      <div><div class="h-n">Tier 1</div><div class="h-period">Purna Chetana · Kashi</div></div>
+      <div class="h-title">Temple of Wisdom</div>
+      <ul class="h-list">
+        <li>Research center for education innovation</li>
+        <li>Curriculum development and teacher training</li>
+        <li>Academic processes and quality control</li>
+        <li>Partnership with universities and think tanks</li>
+      </ul>
+      <div class="h-metric">Center of Excellence</div>
+    </div>
+    <div class="h-card active">
+      <div><div class="h-n">Tier 2</div><div class="h-period">Wizkids Gurukuls</div></div>
+      <div class="h-title">K12 Education Delivery — FOFO Model</div>
+      <ul class="h-list">
+        <li>Franchisee-Owned, Franchisee-Operated</li>
+        <li>Woman entrepreneurs (Srividya Program)</li>
+        <li>Neighborhood schools at walking distance</li>
+        <li>6 hours school + free time for SELF development</li>
+        <li>Target: 100,000+ learners by 2035</li>
+      </ul>
+      <div class="h-metric">Currently: 1 Live · Tumkur</div>
+    </div>
+  </div>
+  <div class="card-grid g3 reveal d3" style="margin-top:2rem">
+    <div class="card" style="background:rgba(255,255,255,.08);color:#fff">
+      <div class="c-tag" style="color:var(--vivid2)">15 iLead Circles</div>
+      <div class="c-ttl" style="color:#fff">Cultural Hubs Creating Community</div>
+      <div class="c-body" style="color:rgba(255,255,255,.7)">Veda Jyoti · Katha Jyoti (Story) · Debate · Chess · Kavya Jyoti (Writers) · Public Speaking · Natya Jyoti (Dance) · Tech · Quiz · Entrepreneur · Kala Jyoti (Art) · Bhajan Jyoti · Ranga Jyoti (Actors) · Bala Dhyana Jyoti (Meditation) · "I Love My Bharat"</div>
+      <div class="c-foot" style="color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.15)">Inspired by: <b>Light of the SELF Foundation</b></div>
+    </div>
+    <div class="card" style="background:rgba(255,255,255,.08);color:#fff">
+      <div class="c-tag" style="color:var(--vivid2)">Nook Integration</div>
+      <div class="c-ttl" style="color:#fff">Shared Spaces for Education + Creativity + Community</div>
+      <div class="c-body" style="color:rgba(255,255,255,.7)">Wizkids Gurukuls operate in Nook spaces (similar to Airbnb for education). Weekend get-togethers for music concerts, book reading, storytelling. Co-creation for arts/engineering/startups. Different professionals offering education services.</div>
+      <div class="c-foot" style="color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.15)">Vision: <b>Jyothi ji (Manipal Education Group)</b></div>
+    </div>
+    <div class="card" style="background:rgba(255,255,255,.08);color:#fff">
+      <div class="c-tag" style="color:var(--vivid2)">Dedicated To</div>
+      <div class="c-ttl" style="color:#fff">Swami Vivekananda · Rajarajeshwari · Dattatreya</div>
+      <div class="c-body" style="color:rgba(255,255,255,.7)">"We want that education by which character is formed, strength of mind is increased, the intellect is expanded, and by which one can stand on one's own feet." — Swami Vivekananda. This is our north star.</div>
+      <div class="c-foot" style="color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.15)"><b>Not nostalgia. Strategy.</b></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="team" class="s-white">
+<div class="container">
+  <div class="eyebrow reveal">06 · The Team</div>
+  <h2 class="display reveal d1">Operators who have<br><em>built at scale.</em></h2>
+  <div class="team-grid reveal d2">
+    <div class="team-card" style="border-top:3px solid var(--purple)">
+      <div class="t-avatar">NP</div>
+      <div class="t-name">Narasimha Prabhu M</div>
+      <div class="t-role">Founder & Non-Executive Chairman</div>
+      <ul class="t-list">
+        <li>Visionary behind Wizkids Gurukul philosophy</li>
+        <li>Light of the SELF Foundation · iLead framework</li>
+        <li>Decades of experience in education and leadership development</li>
+        <li>Author of "Ghar Ghar Gurukul" vision</li>
+      </ul>
+    </div>
+    <div class="team-card">
+      <div class="t-avatar" style="background:var(--bg2);color:var(--text)">SS</div>
+      <div class="t-name">Shashidhar</div>
+      <div class="t-role">CEO</div>
+      <ul class="t-list">
+        <li>Operations leadership for first operational Gurukul</li>
+        <li>Franchise model design and execution</li>
+        <li>Parent and student community building</li>
+      </ul>
+    </div>
+    <div class="team-card">
+      <div class="t-avatar" style="background:var(--bg2);color:var(--text)">VP</div>
+      <div class="t-name">Vijaykumar P</div>
+      <div class="t-role">Chief Creative Officer</div>
+      <ul class="t-list">
+        <li>FUNDU (Fun to Do) pedagogy design</li>
+        <li>Experiential learning curriculum development</li>
+        <li>15 iLead cultural circles framework</li>
+      </ul>
+    </div>
+    <div class="team-card">
+      <div class="t-avatar" style="background:var(--bg2);color:var(--text)">DR</div>
+      <div class="t-name">Darshan Raj</div>
+      <div class="t-role">Chief Wisdom Officer</div>
+      <ul class="t-list">
+        <li>Para Vidya (spiritual knowledge) integration</li>
+        <li>Yoga, meditation, Bhagavad Gita curriculum</li>
+        <li>SELF Unfoldment (Vyakti Vikas) programs</li>
+      </ul>
+    </div>
+  </div>
+  <div class="stat-strip reveal d3" style="margin-top:2rem">
+    <div class="stat-cell"><div class="sv">₹1 Cr</div><div class="sl">Seed funding raised</div><div class="ss">Jan–June 2025 · ₹5 Cr valuation</div></div>
+    <div class="stat-cell"><div class="sv">1 Live</div><div class="sl">Operational Gurukul</div><div class="ss">Raja Rajeswari Nagar, Tumkur</div></div>
+    <div class="stat-cell"><div class="sv">Edu-Transform</div><div class="sl">AI Platform ready</div><div class="ss">Basic features operational</div></div>
+    <div class="stat-cell"><div class="sv">NIOS</div><div class="sl">Board affiliation</div><div class="ss">Recognized nationwide</div></div>
+  </div>
+  <div class="expand-wrap reveal d3">
+    <div class="expand-header" onclick="toggle(this)">
+      <div class="expand-left">
+        <span class="expand-tag">Investors</span>
+        <span class="expand-title">Current seed round backers — believers in the vision</span>
+      </div>
+      <div class="expand-icon">+</div>
+    </div>
+    <div class="expand-body">
+      <ul>
+        <li><strong>Shri R. S. Shanbhag:</strong> Founder Chairman and CEO of Value Point Systems</li>
+        <li><strong>Venkat Raghavan:</strong> Vice President, LTI Mindtree</li>
+        <li><strong>Friends and family round:</strong> Early believers in Gurukul 2.0 vision</li>
+      </ul>
+      <p><strong>Strategic ask:</strong> ₹2 Crore bridge funding + partnership with Manipal Education Group + CSR funds for Srividya Woman Entrepreneur Program.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="raise" class="s-tint">
+<div class="container">
+  <div class="eyebrow reveal">07 · The Raise</div>
+  <div class="raising-box reveal d1">
+    <div class="r-amt">₹2 Crore</div>
+    <div class="r-lbl">Bridge Round</div>
+    <div class="r-sub">24-month runway · 4 franchises · 100 students · Series A readiness</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:2.5rem" class="reveal d2">
+    <div>
+      <div class="eyebrow">Use of Funds</div>
+      <div class="fund-rows">
+        <div class="fund-row"><div class="f-pct">35%</div><div class="f-bar-wrap"><div class="f-bar" style="width:35%"></div></div><div><div class="f-label">Technology Roadmap</div><div class="f-detail">Edu-Transform platform enhancement · AI tutor fine-tuning · Scalability</div></div></div>
+        <div class="fund-row"><div class="f-pct">30%</div><div class="f-bar-wrap"><div class="f-bar" style="width:30%"></div></div><div><div class="f-label">Operations</div><div class="f-detail">Model Gurukul operations · Process automation · Quality control</div></div></div>
+        <div class="fund-row"><div class="f-pct">20%</div><div class="f-bar-wrap"><div class="f-bar" style="width:20%"></div></div><div><div class="f-label">Sales & Marketing</div><div class="f-detail">First 4 franchisees · Reaching 100 students · Parent community building</div></div></div>
+        <div class="fund-row"><div class="f-pct">15%</div><div class="f-bar-wrap"><div class="f-bar" style="width:15%"></div></div><div><div class="f-label">Reserve & Operations</div><div class="f-detail">24-month runway guarantee · Legal · Compliance · Overhead</div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow">18-Month Milestones</div>
+      <div class="milestones">
+        <div class="ms-row"><div class="ms-mo">Month 6</div><div class="ms-goal">2 franchisees operational · 40 students enrolled</div></div>
+        <div class="ms-row"><div class="ms-mo">Month 9</div><div class="ms-goal">Edu-Transform platform v2.0 · Enhanced AI features</div></div>
+        <div class="ms-row"><div class="ms-mo">Month 12</div><div class="ms-goal">3 franchisees · 75 students · Product-market fit validated</div></div>
+        <div class="ms-row"><div class="ms-mo">Month 18</div><div class="ms-goal">4 franchisees · 100 students · Series A readiness · ₹10 Cr valuation</div></div>
+      </div>
+      <div class="insight" style="margin-top:1.25rem;font-size:.82rem">
+        <strong>Exit options for bridge investors:</strong> Secondary sale during Series A · Buyback options (subject to regulatory approval) · Strategic acquisition opportunities · Partial or complete exit to institutional investors in subsequent rounds.
+      </div>
+    </div>
+  </div>
+  <div class="stat-strip reveal d3" style="margin-top:2rem">
+    <div class="stat-cell"><div class="sv">₹5 Cr</div><div class="sl">Current valuation</div><div class="ss">Seed round Jan–June 2025</div></div>
+    <div class="stat-cell"><div class="sv">₹10 Cr</div><div class="sl">Target Series A valuation</div><div class="ss">Month 18–24</div></div>
+    <div class="stat-cell"><div class="sv">100K+</div><div class="sl">Learners by 2035</div><div class="ss">Ghar Ghar Gurukul vision</div></div>
+    <div class="stat-cell"><div class="sv">FOFO</div><div class="sl">Franchise model</div><div class="ss">Woman-entrepreneur led</div></div>
+  </div>
+</div>
+</section>
+
+<section class="s-white">
+<div class="container">
+  <h2 class="display reveal" style="font-size:clamp(3rem,6vw,5rem)">India must become<br>a nation of <em>builders.</em></h2>
+  <p class="subhead reveal d1">And that journey must begin in the classroom. Not tomorrow. Now. Gurukul 2.0 is not nostalgia — it is strategy. It is India's opportunity to move from marks to mastery, from speculation to creation, from trading to building.</p>
+  <div class="cta-bar reveal d2">
+    <div>
+      <div class="cta-text">Raising ₹2 Crore Bridge Round</div>
+      <div class="cta-sub">wizkids.guru · Narasimha Prabhu M, Founder · Tumkur, Karnataka</div>
+    </div>
+  </div>
+  <div class="insight reveal d3" style="margin-top:2rem">
+    <strong>The moat is not the technology. The moat is the philosophy.</strong> Every major edtech company can build an AI tutor. None of them have an answer to "What kind of adults do we want our children to become?" Gurukul 2.0 does. Para Vidya + Apara Vidya. Wisdom + worldly success. Character + capability. Builders, not traders. <strong>This is what India needs. This is what Wizkids Gurukul delivers.</strong>
+  </div>
+</div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div><div class="f-head">Philosophy</div><ul class="f-links"><li><a href="#solution">Gurukul 2.0</a></li><li><a href="#solution">STEAMS Education</a></li><li><a href="#pedagogy">Portfolio Over Marksheet</a></li><li><a href="#pedagogy">9 Intelligences</a></li></ul></div>
+    <div><div class="f-head">Pedagogy</div><ul class="f-links"><li><a href="#pedagogy">AI + Human Mentors</a></li><li><a href="#pedagogy">NIOS Advantage</a></li><li><a href="#pedagogy">Experiential Learning</a></li><li><a href="#pedagogy">FUNDU Activities</a></li></ul></div>
+    <div><div class="f-head">Vision</div><ul class="f-links"><li><a href="#vision">Ghar Ghar Gurukul</a></li><li><a href="#vision">15 iLead Circles</a></li><li><a href="#vision">Purna Chetana</a></li><li><a href="#vision">100K Learners by 2035</a></li></ul></div>
+    <div><div class="f-head">Company</div><ul class="f-links"><li><a href="#team">Team</a></li><li><a href="#raise">Raise</a></li><li><a href="https://wizkids.guru" target="_blank">Website</a></li></ul></div>
+  </div>
+  <div class="footer-bot">
+    <div><span class="sb-dot" style="display:inline-block;margin-right:.4rem"></span>Wizkids Gurukul · Educating Nation-Builders · Bridge Round 2025</div>
+    <div>Founded by <a href="#team">Narasimha Prabhu M</a> · Light of the SELF Foundation · iLead</div>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('vis') });
+}, {threshold:.08, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const icon = header.querySelector('.expand-icon');
+  const open = body.classList.toggle('open');
+  icon.classList.toggle('open', open);
+  icon.textContent = open ? '×' : '+';
+}
+</script>
+</body>
+</html>
